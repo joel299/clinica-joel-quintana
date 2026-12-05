@@ -1,0 +1,25 @@
+{
+  "name": "clinica-joel-quintana",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page PT-BR para Clinica Joel Quintana, adaptada do template Overstory Studio.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "apply-lead": "node scripts/apply-lead.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "next": "^15.5.7",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "5.9.3"
+  }
+}

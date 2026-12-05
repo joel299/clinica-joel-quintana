@@ -1,0 +1,21 @@
+{
+  "nome_lead": "Clinica Joel Quintana",
+  "slug_repo": "clinica-joel-quintana",
+  "cidade_estado": "Criciuma SC",
+  "whatsapp": "5567992466329",
+  "instagram": "",
+  "endereco": "Rua Vitor Meirelles 350",
+  "especialidades": [
+    "Corte",
+    "Escova e Penteados",
+    "Coloração",
+    "Mechas e Loiros",
+    "Mega Hair",
+    "Manicure e Pedicure",
+    "Limpeza de Pele",
+    "Maquiagem"
+  ],
+  "variante_tema": "default",
+  "email": "",
+  "horarios": "Seg a sáb, sob agendamento"
+}
