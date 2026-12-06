@@ -26,3 +26,9 @@ Gerado por `scripts/make-lead-site.mjs`.
 - [ ] Trocar depoimentos ilustrativos do template por avaliações reais e autorizadas.
 - [ ] Revisar FAQ, planos e horários.
 - [ ] Definir imagens/vídeos próprios do salão em `public/media`.
+
+## Publicação
+
+- Repositório privado: https://github.com/joel299/clinica-joel-quintana
+- Site no ar: https://clinica-joel-quintana.vercel.app
+- Publicado em: 2026-12-06T15:15:42.776Z
