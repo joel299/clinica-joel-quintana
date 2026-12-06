@@ -1205,11 +1205,13 @@ function servicePhotoPath(art?: OvsServiceArt, title = ""): string | null {
   if (t.includes("escova") || t.includes("penteado")) return "/media/services/escova-e-penteados.webp"
   if (t.includes("cabelo") || t.includes("colora")) return "/media/services/cabelos-e-coloracao.webp"
   if (t.includes("maquiagem")) return "/media/services/maquiagem.webp"
+  if (t.includes("spa") || t.includes("bem-estar")) return "/media/services/spa-e-bem-estar.webp"
   switch (art) {
     case "product": return "/media/services/limpeza-de-pele.webp"
     case "brand": return "/media/services/escova-e-penteados.webp"
     case "site": return "/media/services/cabelos-e-coloracao.webp"
     case "code": return "/media/services/maquiagem.webp"
+    case "system": return "/media/services/spa-e-bem-estar.webp"
     default: return null
   }
 }
