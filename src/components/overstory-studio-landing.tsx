@@ -1199,7 +1199,26 @@ function Magnet({ children, className, onClick, href, label }: { children: React
 
 /* ------------------------------------------------------- service previews */
 
-function ServiceArt({ art }: { art?: OvsServiceArt }) {
+function servicePhotoPath(art?: OvsServiceArt, title = ""): string | null {
+  const t = title.toLowerCase()
+  if (t.includes("limpeza")) return "/media/services/limpeza-de-pele.webp"
+  if (t.includes("escova") || t.includes("penteado")) return "/media/services/escova-e-penteados.webp"
+  if (t.includes("cabelo") || t.includes("colora")) return "/media/services/cabelos-e-coloracao.webp"
+  if (t.includes("maquiagem")) return "/media/services/maquiagem.webp"
+  switch (art) {
+    case "product": return "/media/services/limpeza-de-pele.webp"
+    case "brand": return "/media/services/escova-e-penteados.webp"
+    case "site": return "/media/services/cabelos-e-coloracao.webp"
+    case "code": return "/media/services/maquiagem.webp"
+    default: return null
+  }
+}
+
+function ServiceArt({ art, title }: { art?: OvsServiceArt; title?: string }) {
+  const photo = servicePhotoPath(art, title)
+  if (photo) {
+    return <img src={photo} alt="" width={240} height={160} style={{ width: "240px", height: "160px", objectFit: "cover", display: "block" }} />
+  }
   switch (art) {
     case "brand":
       return (
@@ -2182,7 +2201,7 @@ export default function OverstoryStudioLanding({
                 <div className="ovs-svc-prev" aria-hidden="true">
                   {svcItems.map((s, i) => (
                     <div key={i} className="ovs-svc-art" data-on={i === svcHover ? "" : undefined}>
-                      <ServiceArt art={s.art} />
+                      <ServiceArt art={s.art} title={s.title} />
                     </div>
                   ))}
                 </div>
