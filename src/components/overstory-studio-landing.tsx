@@ -1308,6 +1308,24 @@ function ServiceArt({ art, title }: { art?: OvsServiceArt; title?: string }) {
 /* -------------------------------------------------------------- case mocks */
 
 function CaseMock({ mock, name }: { mock?: OvsMock; name: string }) {
+  const photos: Record<string, string> = {
+    doc: "/media/cases/harmonizacao-facial.webp",
+    dashboard: "/media/cases/limpeza-profunda.webp",
+    mobile: "/media/cases/cabelos-e-coloracao.webp",
+    chat: "/media/cases/beleza-para-eventos.webp",
+  }
+  const src = mock ? photos[mock] : undefined
+  if (src) {
+    return (
+      <img
+        src={src}
+        alt={name}
+        width={760}
+        height={400}
+        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", position: "relative", zIndex: 1 }}
+      />
+    )
+  }
   if (mock === "mobile")
     return (
       <div className="ovs-mock ovs-mock-phone" data-mock>
