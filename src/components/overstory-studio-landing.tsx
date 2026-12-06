@@ -2240,6 +2240,9 @@ export default function OverstoryStudioLanding({
                       <div id={uid + "svc" + i} className="ovs-fold" role="region" aria-label={s.title}>
                         <div>
                           <div className="ovs-svc-body">
+                            <div className="ovs-svc-mthumb">
+                              <ServiceArt art={s.art} title={s.title} />
+                            </div>
                             <p>{s.text}</p>
                             <ul>
                               {s.tags.map((t) => (
@@ -2855,6 +2858,7 @@ const OVS_CSS = `
 .ovs-fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.8,.2,1)}
 .ovs-fold>div{overflow:hidden;min-height:0}
 .ovs-root [data-open]>.ovs-fold{grid-template-rows:1fr}
+.ovs-svc-mthumb{display:none}
 .ovs-svc-body{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:0 10px 34px}
 .ovs-svc-body p{grid-column:2;font-size:clamp(16px,1.3vw,19px);color:var(--ovs-ink2);max-width:34em}
 .ovs-svc-body ul{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
@@ -2877,6 +2881,7 @@ const OVS_CSS = `
 .ovs-work[data-h] .ovs-card{width:min(64vw,760px);height:min(calc(var(--ovs-h) - 370px),540px);min-height:360px}
 .ovs-card-link{display:flex;flex-direction:column;flex:1;min-height:0}
 .ovs-card-art{position:relative;flex:1;min-height:260px;overflow:hidden;background:radial-gradient(120% 90% at 80% 10%,var(--t1),var(--t2));display:flex;align-items:center;justify-content:center;padding:28px}
+.ovs-card-art:has(>img){padding:0}
 .ovs-root[data-scheme="dark"] .ovs-card-art{background:radial-gradient(120% 90% at 80% 10%,color-mix(in oklab,var(--t2) 60%,#000),color-mix(in oklab,var(--t2) 22%,#000))}
 .ovs-card-sun{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.75),transparent 70%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .ovs-card:hover .ovs-card-sun{transform:translate(-40px,30px) scale(1.3)}
@@ -3061,8 +3066,8 @@ const OVS_CSS = `
 
 /* responsive */
 @media (max-width:1020px){.ovs-links{display:none}.ovs-burger{display:flex}.ovs-nav-in{justify-content:space-between}.ovs-plans{grid-template-columns:1fr;max-width:520px}.ovs-stats{grid-template-columns:repeat(2,1fr);row-gap:40px}.ovs-foot-top{grid-template-columns:1fr}.ovs-svc-time{display:none}.ovs-svc-h button{grid-template-columns:44px 1fr 40px}.ovs-svc-body{grid-template-columns:44px 1fr}}
-@media (max-width:820px){.ovs-proc-grid{grid-template-columns:1fr}.ovs-tree-col{display:none}.ovs-step{opacity:1;min-height:0}.ovs-faq-grid{grid-template-columns:1fr}.ovs-foot-cols{grid-template-columns:repeat(2,1fr);row-gap:36px}.ovs-card-meta{grid-template-columns:1fr}.ovs-card-metric{text-align:left;align-items:flex-start}.ovs-svc-prev{display:none}}
-@media (max-width:560px){.ovs-root[data-photo] .ovs-copy::before{left:-4%;right:-4%;top:-14%;bottom:-14%}.ovs-nav-cta{display:none}.ovs-logo-row{column-gap:20px}.ovs-h1{font-size:clamp(36px,10.4vw,56px)}.ovs-quote figcaption{flex-wrap:wrap}.ovs-mock-phone{width:190px}.ovs-mk-kpis b{font-size:14px}.ovs-acc-item p{padding-right:0}}
+@media (max-width:820px){.ovs-proc-grid{grid-template-columns:1fr}.ovs-tree-col{display:none}.ovs-step{opacity:1;min-height:0}.ovs-faq-grid{grid-template-columns:1fr}.ovs-foot-cols{grid-template-columns:repeat(2,1fr);row-gap:36px}.ovs-card-art{min-height:0;aspect-ratio:19/10}.ovs-card-meta{grid-template-columns:1fr}.ovs-card-metric{text-align:left;align-items:flex-start}.ovs-svc-prev{display:none}.ovs-svc-mthumb{display:block;grid-column:2;width:min(100%,240px);aspect-ratio:3/2;border-radius:14px;overflow:hidden;margin-bottom:6px}.ovs-svc-mthumb img{width:100%!important;height:100%!important}}
+@media (max-width:560px){.ovs-root[data-photo] .ovs-copy::before{left:-4%;right:-4%;top:-14%;bottom:-14%}.ovs-nav-cta{display:none}.ovs-logo-row{column-gap:20px}.ovs-h1{font-size:clamp(34px,9.8vw,54px)}.ovs-svc-h button{grid-template-columns:32px 1fr 36px;gap:12px;padding:18px 4px}.ovs-svc-t{font-size:clamp(22px,6.4vw,30px)}.ovs-svc-body{grid-template-columns:1fr;gap:12px;padding:0 4px 26px}.ovs-svc-body p,.ovs-svc-body ul,.ovs-svc-mthumb{grid-column:1}.ovs-news-row{flex-wrap:wrap;border-radius:18px}.ovs-news input{padding:10px 12px}.ovs-news-row button{width:100%}.ovs-wordmark{font-size:clamp(32px,9vw,64px)}.ovs-quote figcaption{flex-wrap:wrap}.ovs-mock-phone{width:190px}.ovs-mk-kpis b{font-size:14px}.ovs-acc-item p{padding-right:0}}
 @media (prefers-reduced-motion:reduce){.ovs-sway,.ovs-sway-p,.ovs-status i,.ovs-clock i,.ovs-dapple i,.ovs-plan-ring,.ovs-cue-line::after,.ovs-sheet a,.ovs-wordmark-track{animation:none}.ovs-dots i{animation:none;transform:scaleX(1)}.ovs-fold,.ovs-svc-art,.ovs-svc-row::after,.ovs-svc-t,.ovs-seg-pill,.ovs-nav,.ovs-mock,.ovs-card-sun{transition:none}}
 `
 
