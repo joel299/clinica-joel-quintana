@@ -23,6 +23,12 @@ export const metadata: Metadata = {
   },
   description,
   applicationName: lead.nome_lead,
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: lead.nome_lead,
+  },
   keywords: [
     ...lead.especialidades,
     "clínica de estética",

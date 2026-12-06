@@ -1,0 +1,15 @@
+{
+  "name": "Studio Lumière Estética e Beleza",
+  "short_name": "Studio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f0",
+  "theme_color": "#152110",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
